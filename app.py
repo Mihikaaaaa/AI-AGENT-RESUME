@@ -34,12 +34,12 @@ TAVILY_API_KEY = st.sidebar.text_input("TAVILY-API", type= "password")
 
 all_API= [TAVILY_API_KEY, GROQ_API_KEY, GOOGLE_API_KEY]
 if not all(all_API):
-    st.error("Must give API Keys")
+    st.error("MUST GIVE REQUIRED API-KEYS")
     st.stop()
 elif all(all_API):
     st.error("API KEYS ARE LOADED SUCCESSFULLY!!")
 else:
-    st.info("PASS ALL THE REQUIRED API-KEYS")
+    st.info("PASS ALL THE API-KEYS")
 
 
 
