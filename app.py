@@ -37,7 +37,7 @@ if not all(all_API):
     st.error("MUST GIVE REQUIRED API-KEYS")
     st.stop()
 elif all(all_API):
-    st.error("API KEYS ARE LOADED SUCCESSFULLY!!")
+    st.success("API KEYS ARE LOADED SUCCESSFULLY!!")
 else:
     st.info("PASS ALL THE API-KEYS")
 
