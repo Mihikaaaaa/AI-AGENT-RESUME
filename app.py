@@ -17,8 +17,7 @@ st.set_page_config(layout="wide")
 
 # To Give Title
 st.title("AI RESUME GENERATOR")
-st.write("""This app helps user to build customized Professional Resume with latest 
-with Latest Job Apply Links""")
+st.write("""This app helps user to build customized Professional Resume with Latest Job Apply Links""")
 
 st.image("bg.png")
 
