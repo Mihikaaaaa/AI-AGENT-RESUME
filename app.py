@@ -21,6 +21,9 @@ st.write("""This app helps user to build customized Professional Resume with Lat
 
 st.image("bg.png")
 
+st.sidebar.title("Fill Important Deails")
+st.sidebar.image("bg.png")
+
 
 
 
