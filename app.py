@@ -13,20 +13,34 @@ from PIL import Image
 import pandas as pd
 import numpy as np
 
+# To show web-app: complete page layout
+st.set_page_config(layout="wide")
+
+# To Give Title
+st.title("AI RESUME GENERATOR")
+st.write("""This app helps user to build customized Professional Resume with latest 
+with Latest Job Apply Links""")
+
+st.image("bg.png")
+
+
+
+
 #=============API KEYS==============
 GOOGLE_API_KEY = "AQ.Ab8RN6JMsu6EAc5WfuAxW5rL3W769eWKeViey7gE3hr0ljAQnA"
 GROQ_API_KEY = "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"
 TAVILY_API_KEY = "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"
 
 
+#==============MODEL===============
 model= ChatGoogleGenerativeAI(
     model = 'gemini-3.5-flash-lite',
     google_api_key = GOOGLE_API_KEY
 )
 
 
-response = model.invoke("Hello Buddy!")
-response.content[-1]['text']
+# response = model.invoke("Hello Buddy!")
+# response.content[-1]['text']
 
 
 def search_latest_news_jobs(query):
@@ -36,11 +50,11 @@ def search_latest_news_jobs(query):
   response = client.search(query)
   return response
 
-#==============Agent Creation===========
+#==============AGENT CREATION===========
 agent = create_agent(
     model = model,
     tools = [search_latest_news_jobs])
-agent
+# agent
 
 
 def main_agent(agent, query):
@@ -74,9 +88,9 @@ def main_agent(agent, query):
   return code
 
 #================Calling Main Agent=======
-code = main_agent(agent, "MIHIKA SRIVASTAVA, IITM BCA STUDENT, ASPIRING GEN AI EXPERT")
-from IPython import display as DISPLAY
-DISPLAY.HTML(code)
+# code = main_agent(agent, "MIHIKA SRIVASTAVA, IITM BCA STUDENT, ASPIRING GEN AI EXPERT")
+# from IPython import display as DISPLAY
+# DISPLAY.HTML(code)
 
 
 def get_jobs(agent,Location = "Noida, Delhi", Profile = "Data Analysts, AI Engineer"):
@@ -94,5 +108,5 @@ def get_jobs(agent,Location = "Noida, Delhi", Profile = "Data Analysts, AI Engin
   return code
 
 
-code = get_jobs(agent)
-DISPLAY.HTML(code)
+# code = get_jobs(agent)
+# DISPLAY.HTML(code)
