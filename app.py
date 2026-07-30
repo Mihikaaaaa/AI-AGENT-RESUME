@@ -28,9 +28,9 @@ st.sidebar.image("bg.png")
 
 
 #=============API KEYS==============
-GOOGLE_API_KEY = "AQ.Ab8RN6JMsu6EAc5WfuAxW5rL3W769eWKeViey7gE3hr0ljAQnA"
-GROQ_API_KEY = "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"
-TAVILY_API_KEY = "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"
+GOOGLE_API_KEY = st.sidebar.text_input("GEMINI-API", type= "password")
+GROQ_API_KEY = st.sidebar.text_input("GROQ-API", type= "password")
+TAVILY_API_KEY = st.sidebar.text_input("TAVILY-API", type= "password")
 
 
 #==============MODEL===============
