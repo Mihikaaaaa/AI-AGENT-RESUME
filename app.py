@@ -129,6 +129,14 @@ def get_jobs(agent,Location = "Noida, Delhi", Profile = "Data Analysts, AI Engin
 # code = get_jobs(agent)
 # DISPLAY.HTML(code)
 
+def extract_html(text):
+    if "```" in text:
+        text = text.split("```")[1]
+        if text.startswith("html"):
+            text = text[4:]
+    return text.strip()
+    
+
 if st.button("Generate Resume"):
     with st.spinner("Agent Running"):
         try:
@@ -137,7 +145,7 @@ if st.button("Generate Resume"):
             st.error(f"Resume generation failed. Please check your API keys are correct and active.\n\nDetails: {e}")
             st.stop()
 
-        st.html(code, width="stretch")
+        st.html(extract_html(code), width="stretch")
         st.divider() # to give horizontal div
 
         try:
@@ -146,4 +154,4 @@ if st.button("Generate Resume"):
             st.error(f"Job search failed. Please check your Tavily API key is correct and active.\n\nDetails: {e}")
             st.stop()
 
-        st.html(job_code, width="stretch")
+        st.html(extract_html(job_code), width="stretch")
