@@ -17,12 +17,12 @@ st.set_page_config(layout="wide")
 
 # To Give Title
 st.title("AI RESUME GENERATOR")
-st.write("""This app helps user to build customized Professional Resume with Latest Job Apply Links""")
+st.write("""This app helps users build a customized Professional Resume with the Latest Job Application Links""")
 
-st.image("bg.png")
+st.image("https://raw.githubusercontent.com/Mihikaaaaa/AI-AGENT-RESUME/refs/heads/main/bg.png")
 
 st.sidebar.title("Fill Important Deails")
-st.sidebar.image("bg.png")
+st.sidebar.image("https://raw.githubusercontent.com/Mihikaaaaa/AI-AGENT-RESUME/refs/heads/main/bg.png")
 
 
 
@@ -38,6 +38,11 @@ if not all(all_API):
     st.stop()
 elif all(all_API):
     st.success("API KEYS ARE LOADED SUCCESSFULLY!!")
+    #==============MODEL===============
+    model= ChatGoogleGenerativeAI(
+    model = 'gemini-3.5-flash-lite',
+    google_api_key = GOOGLE_API_KEY
+    )
 else:
     st.info("PASS ALL THE API-KEYS")
 
@@ -50,13 +55,6 @@ profile = st.sidebar.multiselect("Select Job Profile", options= profile_op)
 #=====================GET USER INFO==================
 st.markdown("""### GET USER INFO""")
 user_info= st.text_area("""Write your Resume Description: """)
-
-
-#==============MODEL===============
-model= ChatGoogleGenerativeAI(
-    model = 'gemini-3.5-flash-lite',
-    google_api_key = GOOGLE_API_KEY
-)
 
 
 # response = model.invoke("Hello Buddy!")
